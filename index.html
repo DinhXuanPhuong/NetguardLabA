@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NetGuard Lab · Câu lạc bộ An ninh mạng</title>
+<meta name="description" content="Trang giới thiệu câu lạc bộ An ninh mạng: thiết kế responsive, chế độ sáng/tối.">
+<style>
+:root{--bg:#050807;--sf:#0b1210;--tx:#e6fff3;--mu:#8aa89a;--ac:#00ff9c;--ac2:#c1121f;--ln:#18332a;--r:16px;--max:1080px}
+[data-theme=light]{--bg:#f4faf7;--sf:#fff;--tx:#0b1a14;--mu:#52695e;--ac:#007a4b;--ac2:#b3101c;--ln:#cfe3d9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:16px/1.65 'Be Vietnam Pro',system-ui,sans-serif;transition:background .3s,color .3s}
+a{color:inherit}
+.c{max-width:var(--max);margin:auto;padding:0 20px}
+h1,h2,h3{font-family:'JetBrains Mono',ui-monospace,monospace;line-height:1.2}
+h1{font-size:clamp(2rem,6vw,3.6rem)}h2{font-size:clamp(1.5rem,3.5vw,2rem);margin-bottom:8px}
+section{padding:72px 0}
+.sub{color:var(--mu);max-width:56ch;margin-bottom:32px}
+/* Header */
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--ln)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:700 1.1rem 'JetBrains Mono',monospace;text-decoration:none;color:var(--ac)}
+nav ul{display:flex;gap:26px;list-style:none;align-items:center}
+nav a{text-decoration:none;color:var(--mu);font-size:.95rem;transition:color .2s}nav a:hover,nav a.on{color:var(--ac)}
+.ib{background:none;border:1px solid var(--ln);color:var(--tx);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.1rem}
+.ib:hover{border-color:var(--ac)}
+#burger{display:none}
+@media(max-width:760px){
+ #burger{display:block}
+ nav ul{position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--ln);max-height:0;overflow:hidden;transition:max-height .3s}
+ nav ul.open{max-height:360px}nav li{width:100%}nav li a{display:block;padding:14px 20px}
+}
+/* Hero */
+.hero{padding:96px 0 72px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-40% -10% auto auto;width:560px;height:560px;background:radial-gradient(circle,color-mix(in srgb,var(--ac) 22%,transparent),transparent 65%);pointer-events:none}
+.eyebrow{display:inline-block;font:500 .8rem 'JetBrains Mono',monospace;color:var(--ac);border:1px solid var(--ln);padding:4px 14px;border-radius:99px;margin-bottom:20px}
+.hero h1 span{color:var(--ac)}
+.hero p{color:var(--mu);max-width:52ch;margin:18px 0 30px;font-size:1.1rem}
+.btn{display:inline-block;padding:12px 26px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid var(--ac);transition:transform .2s,box-shadow .2s;cursor:pointer;font-family:inherit;font-size:1rem}
+.btn.p{background:var(--ac);color:#000}.btn.g{color:var(--ac);background:none;margin-left:10px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px color-mix(in srgb,var(--ac) 30%,transparent)}
+.stats{display:flex;gap:40px;flex-wrap:wrap;margin-top:48px}
+.stats b{display:block;font:700 2rem 'JetBrains Mono',monospace;color:var(--ac)}.stats span{color:var(--mu);font-size:.9rem}
+/* Cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:24px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-5px);border-color:var(--ac)}
+.card .ic{font-size:1.8rem;margin-bottom:10px}.card h3{font-size:1.05rem;margin-bottom:6px}.card p{color:var(--mu);font-size:.95rem}
+/* Timeline */
+.tl{border-left:2px solid var(--ln);margin-left:8px}
+.tl div{padding:0 0 26px 26px;position:relative}
+.tl div:before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--ac)}
+.tl time{font:500 .85rem 'JetBrains Mono',monospace;color:var(--ac)}.tl p{color:var(--mu)}
+/* Form */
+form{display:grid;gap:14px;max-width:520px}
+label{font-size:.9rem;color:var(--mu);display:grid;gap:6px}
+input,select,textarea{font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);color:var(--tx)}
+input:focus,select:focus,textarea:focus,.btn:focus-visible,.ib:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.err{color:var(--ac2);font-size:.82rem;min-height:1em}
+input.bad,textarea.bad{border-color:var(--ac2)}
+#ok{display:none;padding:14px 18px;border:1px solid var(--ac);border-radius:12px;color:var(--ac)}
+footer{border-top:1px solid var(--ln);padding:28px 0;color:var(--mu);font-size:.9rem;text-align:center}
+/* Hiệu ứng hiện dần khi cuộn */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}*{transition:none!important}}
+</style></head><body>
+<header><div class="c nav">
+  <a class="logo" href="#top">&gt;_ NetGuard Lab</a>
+  <nav aria-label="Menu chính"><ul id="menu">
+    <li><a href="#about">Giới thiệu</a></li><li><a href="#activities">Hoạt động</a></li>
+    <li><a href="#timeline">Lịch trình</a></li><li><a href="#join">Tham gia</a></li>
+  </ul></nav>
+  <div style="display:flex;gap:8px"><button class="ib" id="theme" aria-label="Đổi giao diện sáng/tối">☾</button>
+  <button class="ib" id="burger" aria-label="Mở menu" aria-expanded="false">☰</button></div>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="c">
+  <span class="eyebrow">Câu lạc bộ An ninh mạng</span>
+  <h1>Học cách <span>bảo vệ</span>,<br>bắt đầu từ cách <span>tấn công</span> đúng luật.</h1>
+  <p>NetGuard Lab là nơi sinh viên cùng luyện tập mật mã, phân tích log và các bài thi CTF trong môi trường thử nghiệm an toàn.</p>
+  <a class="btn p" href="#join">Tham gia ngay</a><a class="btn g" href="#activities">Xem hoạt động</a>
+  <div class="stats"><div><b data-n="120">0</b><span>Thành viên</span></div><div><b data-n="24">0</b><span>Buổi sinh hoạt</span></div><div><b data-n="8">0</b><span>Cuộc thi CTF</span></div></div>
+</div></section>
+
+<section id="about"><div class="c rv">
+  <h2>Chúng tôi làm gì</h2><p class="sub">Mục tiêu là hiểu hệ thống đủ sâu để bảo vệ nó, trong khuôn khổ đạo đức và pháp luật.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">🔐</div><h3>Mật mã cơ bản</h3><p>Băm, mã hóa, chữ ký số và vì sao mật mã cổ điển dễ bị phá.</p></div>
+    <div class="card"><div class="ic">📜</div><h3>Phân tích log</h3><p>Tìm dấu hiệu dò mật khẩu, đăng nhập bất thường như một nhân viên SOC.</p></div>
+    <div class="card"><div class="ic">🚩</div><h3>Thi CTF</h3><p>Luyện web, mật mã, forensic qua các bài tập giải theo nhóm.</p></div>
+    <div class="card"><div class="ic">🌐</div><h3>Mạng máy tính</h3><p>Giao thức, tường lửa và cách dữ liệu đi qua mạng.</p></div>
+  </div>
+</div></section>
+
+<section id="activities"><div class="c rv">
+  <h2>Hoạt động nổi bật</h2><p class="sub">Lọc theo loại hoạt động.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px" id="filters" role="group" aria-label="Lọc hoạt động">
+    <button class="btn g" style="margin:0" data-f="all">Tất cả</button>
+    <button class="btn g" style="margin:0" data-f="ws">Workshop</button>
+    <button class="btn g" style="margin:0" data-f="ctf">CTF</button>
+  </div>
+  <div class="grid" id="acts">
+    <div class="card" data-c="ws"><h3>Workshop Linux căn bản</h3><p>Dòng lệnh, phân quyền và quản lý tiến trình.</p></div>
+    <div class="card" data-c="ws"><h3>Workshop SQL an toàn</h3><p>Hiểu SQL injection để viết truy vấn an toàn.</p></div>
+    <div class="card" data-c="ctf"><h3>Mini CTF nội bộ</h3><p>Chia đội, giải bài trong 3 giờ.</p></div>
+    <div class="card" data-c="ctf"><h3>Luyện đề CTF theo tuần</h3><p>Mỗi tuần một bài, cùng viết lời giải.</p></div>
+  </div>
+</div></section>
+
+<section id="timeline"><div class="c rv">
+  <h2>Lịch trình học kỳ</h2><p class="sub">Dự kiến, có thể thay đổi.</p>
+  <div class="tl">
+    <div><time>Tuần 1–2</time><h3>Làm quen và Linux</h3><p>Cài môi trường, học dòng lệnh.</p></div>
+    <div><time>Tuần 3–6</time><h3>Mật mã và mạng</h3><p>Băm, mã hóa, phân tích gói tin.</p></div>
+    <div><time>Tuần 7–10</time><h3>Phân tích log và web</h3><p>Làm bài thực hành SOC và lỗ hổng web.</p></div>
+    <div><time>Tuần 11–12</time><h3>Mini CTF</h3><p>Thi đấu theo đội và tổng kết.</p></div>
+  </div>
+</div></section>
+
+<section id="join"><div class="c rv">
+  <h2>Đăng ký tham gia</h2><p class="sub">Điền thông tin, ban chủ nhiệm sẽ liên hệ lại.</p>
+  <form id="f" novalidate>
+    <label>Họ và tên<input id="n" autocomplete="name"><span class="err"></span></label>
+    <label>Email<input id="e" type="email" autocomplete="email"><span class="err"></span></label>
+    <label>Bạn quan tâm mảng nào?<select id="s"><option>Mật mã</option><option>Phân tích log</option><option>CTF</option><option>Mạng máy tính</option></select></label>
+    <label>Giới thiệu ngắn (ít nhất 10 ký tự)<textarea id="m" rows="3"></textarea><span class="err"></span></label>
+    <button class="btn p" type="submit">Gửi đăng ký</button>
+    <div id="ok" role="status"></div>
+  </form>
+</div></section>
+</main>
+<footer><div class="c">© 2026 NetGuard Lab · Trang minh họa thiết kế web</div></footer>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+// Chế độ sáng/tối (nhớ lựa chọn nếu trình duyệt cho phép)
+const root = document.documentElement;
+let saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
+const setTheme = t => { root.dataset.theme = t; $('#theme').textContent = t === 'dark' ? '☾' : '☀'; try { localStorage.setItem('theme', t); } catch (e) {} };
+setTheme(saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+$('#theme').onclick = () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+
+// Menu di động
+$('#burger').onclick = () => { const o = $('#menu').classList.toggle('open'); $('#burger').setAttribute('aria-expanded', o); };
+$$('#menu a').forEach(a => a.onclick = () => { $('#menu').classList.remove('open'); $('#burger').setAttribute('aria-expanded', false); });
+
+// Hiện dần khi cuộn + đếm số
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+$$('.rv').forEach(e => io.observe(e));
+const count = el => {
+  const end = +el.dataset.n, t0 = performance.now();
+  const step = t => { const k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(end * k); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+};
+const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { count(e.target); so.unobserve(e.target); } }));
+$$('[data-n]').forEach(e => so.observe(e));
+
+// Đánh dấu mục đang xem trên menu
+const secs = $$('main section[id]');
+addEventListener('scroll', () => {
+  const y = scrollY + 120; let cur = '';
+  secs.forEach(s => { if (s.offsetTop <= y) cur = s.id; });
+  $$('#menu a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur));
+}, { passive: true });
+
+// Lọc hoạt động
+$$('#filters button').forEach(b => b.onclick = () => $$('#acts .card').forEach(c => c.hidden = !(b.dataset.f === 'all' || c.dataset.c === b.dataset.f)));
+
+// Kiểm tra form
+const bad = (el, msg) => { el.classList.add('bad'); const s = el.nextElementSibling; if (s) s.textContent = msg; return false; };
+const good = el => { el.classList.remove('bad'); const s = el.nextElementSibling; if (s && s.classList.contains('err')) s.textContent = ''; return true; };
+$('#f').onsubmit = ev => {
+  ev.preventDefault();
+  const n = $('#n'), e = $('#e'), m = $('#m');
+  const r = [
+    n.value.trim().length >= 2 ? good(n) : bad(n, 'Vui lòng nhập họ tên.'),
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.value) ? good(e) : bad(e, 'Email chưa hợp lệ.'),
+    m.value.trim().length >= 10 ? good(m) : bad(m, 'Hãy viết ít nhất 10 ký tự.')
+  ];
+  if (r.includes(false)) return;
+  $('#ok').style.display = 'block';
+  $('#ok').textContent = 'Cảm ơn ' + n.value.trim() + '! Chúng tôi đã nhận đăng ký (bản minh họa, chưa gửi đi đâu).';
+  ev.target.reset();
+};
+</script></body></html>
